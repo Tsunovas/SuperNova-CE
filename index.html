@@ -25,17 +25,57 @@ body{background:radial-gradient(ellipse at 80% 12%,#173c47,transparent 52%),#0b1
 .setup-links a{padding:.5rem .85rem;border:1px solid #446375;border-radius:.45rem;text-decoration:none;background:#122536}
 .setup-links a:hover,.button:hover{filter:brightness(1.15)}
 .button.secondary{background:#142c3a;color:var(--mint);border:1px solid #446375} nav .setup-links{margin:0}
+.gallery{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:.75rem;background:#101b29}
+.gallery img{position:absolute;inset:0;height:100%;object-fit:contain;border:0;opacity:0;transition:opacity .55s ease}
+.gallery img.active{opacity:1}
+.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.75rem}
+.gallery-controls button{font:inherit;color:var(--mint);background:#122536;border:1px solid #446375;border-radius:.4rem;padding:.35rem .65rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.gallery img{transition:none}}
 </style>
 <header><nav class="wrap" aria-label="Main navigation"><strong>SuperNova CE</strong><div class="setup-links"><a href="#install">Installation</a><a href="official.html">Official download</a></div></nav></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
 <div><p class="eyebrow">TI-84 Plus CE science toolkit</p><h1 id="title">SuperNova <span>CE</span></h1><p class="lead">Work through chemistry calculations, explore the periodic table, and practice reading scientific data on your calculator.</p><a class="button" href="SNDEMO.8xp" download>Download the free demo</a> <a class="button secondary" href="official.html">Official download</a><p>Five sessions. No account needed.</p></div>
-<figure><img src="SuperNova-CE-v2.1-preview.png" width="656" height="496" alt="SuperNova CE calculator screens showing the dashboard, a science graph, a practice question, and available memory"><figcaption>Screens from the full edition</figcaption></figure>
+<figure aria-label="Calculator interface gallery"><div class="gallery">
+<img class="active" src="SuperNova-CE-v2.1-preview.png" alt="Home dashboard, ACT Science graph and practice, and memory check">
+<img src="SuperNova-CE-v2.0-preview.png" alt="Startup, formula editor, composition entry, and chemistry results" aria-hidden="true">
+<img src="SuperNova-CE-Orbit-Clock.gif" alt="Animated orbit and large clock on the normal idle screen" aria-hidden="true">
+<img src="SuperNova-CE-Panic-screen.png" alt="Calculator-style panic screen with a light background and cursor" aria-hidden="true">
+</div><figcaption id="gallery-label">Dashboard, ACT Science, and memory check</figcaption><div class="gallery-controls"><button id="prev" type="button">Previous</button><button id="pause" type="button">Pause</button><button id="next" type="button">Next</button></div></figure>
 </section>
 <section aria-labelledby="tools"><h2 id="tools">Try these in the demo</h2><div class="tools"><article><h3>Molar mass</h3><p>Enter a chemical formula and see the contribution from each element.</p></article><article><h3>Periodic table</h3><p>Explore all 118 elements with the arrow keys and open their details.</p></article><article><h3>Unit conversion</h3><p>Convert between common units of length, mass, and temperature.</p></article></div></section>
 <section id="install" aria-labelledby="install-title"><h2 id="install-title">Install the demo</h2><div class="setup-links" aria-label="Setup downloads"><a href="https://github.com/YvanTT/arTIfiCE/releases/latest">Download arTIfiCE</a><a href="https://yvantt.github.io/arTIfiCE/">arTIfiCE setup guide</a><a href="https://github.com/CE-Programming/libraries/releases/latest">Download CE Libraries</a></div><ol><li>On calculators that need a native launcher, download arTIfiCE and follow the setup guide for your calculator OS. If you already have a compatible launcher, use it.</li><li>Download <code>clibs.8xg</code> from CE Libraries and send it to the calculator with TI Connect CE.</li><li>Download <a href="SNDEMO.8xp" download>SNDEMO.8xp</a>.</li><li>Use TI Connect CE to transfer the program to Archive.</li><li>Open SNDEMO with your native program launcher. Press ENTER to begin a session.</li></ol><p>The demo can sit alongside the full version. Each session allows as many calculations as you like.</p></section>
 </main>
 <footer><div class="wrap">Created by Kyle Merced | @novazshots</div></footer>
+<script>
+const slides = [...document.querySelectorAll('.gallery img')];
+const captions = ['Dashboard, ACT Science, and memory check', 'Startup and chemistry tools', 'Animated Orbit Clock', 'Calculator-style Panic screen'];
+const label = document.querySelector('#gallery-label');
+const toggle = document.querySelector('#pause');
+let current = 0, timer;
+function show(step) {
+  current = (current + step + slides.length) % slides.length;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === current);
+    slide.setAttribute('aria-hidden', String(i !== current));
+  });
+  label.textContent = captions[current];
+}
+function play() {
+  timer = setInterval(() => show(1), 5000);
+  toggle.textContent = 'Pause';
+}
+function pause() {
+  clearInterval(timer);
+  timer = undefined;
+  toggle.textContent = 'Play';
+}
+document.querySelector('#prev').onclick = () => { pause(); show(-1); };
+document.querySelector('#next').onclick = () => { pause(); show(1); };
+toggle.onclick = () => timer ? pause() : play();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause(); else play();
+</script>
 </html>
+
 
 
