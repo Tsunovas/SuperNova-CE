@@ -17,6 +17,13 @@ figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid var(--
 section+section,footer{border-top:1px solid var(--line);padding-block:2.5rem}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.tools h3{margin-bottom:0}.tools p{margin-top:.3rem}li{margin:.45rem 0}footer{color:var(--quiet)}
 @media(max-width:48rem){.hero,.tools{grid-template-columns:1fr}.tools{gap:.5rem}}
+body{background:radial-gradient(ellipse at 80% 12%,#173c47,transparent 52%),#0b1420}
+.hero figure{padding:.75rem;background:#122536;border:1px solid #345666;border-radius:1rem;box-shadow:0 24px 65px #0006}
+.tools article{border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;background:#102031}
+.tools h3{color:var(--mint);margin-top:0}
+.setup-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0}
+.setup-links a{padding:.5rem .85rem;border:1px solid #446375;border-radius:.45rem;text-decoration:none;background:#122536}
+.setup-links a:hover,.button:hover{filter:brightness(1.15)}
 </style>
 <header><nav class="wrap" aria-label="Main navigation"><strong>SuperNova CE</strong><a href="#install">Installation</a></nav></header>
 <main class="wrap">
@@ -25,7 +32,8 @@ section+section,footer{border-top:1px solid var(--line);padding-block:2.5rem}
 <figure><img src="SuperNova-CE-v2.1-preview.png" width="656" height="496" alt="SuperNova CE calculator screens showing the dashboard, a science graph, a practice question, and available memory"><figcaption>Screens from the full edition</figcaption></figure>
 </section>
 <section aria-labelledby="tools"><h2 id="tools">Try these in the demo</h2><div class="tools"><article><h3>Molar mass</h3><p>Enter a chemical formula and see the contribution from each element.</p></article><article><h3>Periodic table</h3><p>Explore all 118 elements with the arrow keys and open their details.</p></article><article><h3>Unit conversion</h3><p>Convert between common units of length, mass, and temperature.</p></article></div></section>
-<section id="install" aria-labelledby="install-title"><h2 id="install-title">Install the demo</h2><ol><li>Download <a href="SNDEMO.8xp" download>SNDEMO.8xp</a>.</li><li>Use TI Connect CE to transfer the program to Archive.</li><li>Open SNDEMO with your usual native program launcher. Press ENTER to begin a session.</li></ol><p>The demo can sit alongside the full version. Each session allows as many calculations as you like.</p></section>
+<section id="install" aria-labelledby="install-title"><h2 id="install-title">Install the demo</h2><div class="setup-links" aria-label="Setup downloads"><a href="https://github.com/YvanTT/arTIfiCE/releases/latest">Download arTIfiCE</a><a href="https://yvantt.github.io/arTIfiCE/">arTIfiCE setup guide</a><a href="https://github.com/CE-Programming/libraries/releases/latest">Download CE Libraries</a></div><ol><li>On calculators that need a native launcher, download arTIfiCE and follow the setup guide for your calculator OS. If you already have a compatible launcher, use it.</li><li>Download <code>clibs.8xg</code> from CE Libraries and send it to the calculator with TI Connect CE.</li><li>Download <a href="SNDEMO.8xp" download>SNDEMO.8xp</a>.</li><li>Use TI Connect CE to transfer the program to Archive.</li><li>Open SNDEMO with your native program launcher. Press ENTER to begin a session.</li></ol><p>The demo can sit alongside the full version. Each session allows as many calculations as you like.</p></section>
 </main>
 <footer><div class="wrap">Created by Kyle Merced | @novazshots</div></footer>
 </html>
+
