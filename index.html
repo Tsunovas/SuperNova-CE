@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore SuperNova CE, a chemistry and general science toolkit for the TI-84 Plus CE.">
+<title>SuperNova CE</title>
+<style>
+:root{color-scheme:dark;background:#0b1420;color:#f2f7fc;font:1rem/1.65 system-ui,sans-serif;--mint:#75efd4;--quiet:#a9bacd;--line:#2c4053}
+*{box-sizing:border-box}body{margin:0}a{color:var(--mint)}a:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+.wrap{max-width:72rem;margin:auto;padding-inline:clamp(1.25rem,5vw,4rem)}
+header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}nav strong{letter-spacing:.04em}nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,6vw,5rem);padding-block:clamp(3rem,9vw,7rem)}
+.eyebrow{color:var(--mint);font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.05;letter-spacing:-.035em}h1{font-size:clamp(3.5rem,8vw,6rem);margin:.2em 0}h1 span{color:var(--mint)}h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 .6em}
+p{color:var(--quiet)}.lead{font-size:1.15rem;max-width:34ch}.button{display:inline-block;background:var(--mint);color:#0b1420;font-weight:750;text-decoration:none;padding:.7rem 1.2rem;margin-top:.75rem;border-radius:.4rem}
+figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.7rem}figcaption{margin-top:.55rem;color:var(--quiet);font-size:.875rem}
+section+section,footer{border-top:1px solid var(--line);padding-block:2.5rem}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.tools h3{margin-bottom:0}.tools p{margin-top:.3rem}li{margin:.45rem 0}footer{color:var(--quiet)}
+@media(max-width:48rem){.hero,.tools{grid-template-columns:1fr}.tools{gap:.5rem}}
+</style>
+<header><nav class="wrap" aria-label="Main navigation"><strong>SuperNova CE</strong><a href="#install">Installation</a></nav></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">TI-84 Plus CE science toolkit</p><h1 id="title">SuperNova <span>CE</span></h1><p class="lead">Work through chemistry calculations, explore the periodic table, and practice reading scientific data on your calculator.</p><a class="button" href="SNDEMO.8xp" download>Download the free demo</a><p>Five sessions. No account needed.</p></div>
+<figure><img src="SuperNova-CE-v2.1-preview.png" width="656" height="496" alt="SuperNova CE calculator screens showing the dashboard, a science graph, a practice question, and available memory"><figcaption>Screens from the full edition</figcaption></figure>
+</section>
+<section aria-labelledby="tools"><h2 id="tools">Try these in the demo</h2><div class="tools"><article><h3>Molar mass</h3><p>Enter a chemical formula and see the contribution from each element.</p></article><article><h3>Periodic table</h3><p>Explore all 118 elements with the arrow keys and open their details.</p></article><article><h3>Unit conversion</h3><p>Convert between common units of length, mass, and temperature.</p></article></div></section>
+<section id="install" aria-labelledby="install-title"><h2 id="install-title">Install the demo</h2><ol><li>Download <a href="SNDEMO.8xp" download>SNDEMO.8xp</a>.</li><li>Use TI Connect CE to transfer the program to Archive.</li><li>Open SNDEMO with your usual native program launcher. Press ENTER to begin a session.</li></ol><p>The demo can sit alongside the full version. Each session allows as many calculations as you like.</p></section>
+</main>
+<footer><div class="wrap">Created by Kyle Merced | @novazshots</div></footer>
+</html>
